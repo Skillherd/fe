@@ -1,0 +1,259 @@
+.notification-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: white;
+}
+
+.notification-button:hover {
+  background: var(--meadow);
+}
+
+.notification-button img {
+  display: block;
+}
+
+.dialog-overlay:has(> :is(.notification-inbox, .ranch-invitation-dialog)) {
+  padding: 16px;
+}
+
+.dialog-overlay:has(> :is(.notification-inbox, .ranch-invitation-dialog))::backdrop {
+  background: rgb(19 40 31 / 21%);
+  backdrop-filter: none;
+}
+
+.dialog-overlay:has(> :is(.notification-inbox, .ranch-invitation-dialog)) > .brand {
+  display: none;
+}
+
+.dialog-overlay:has(> .notification-inbox) {
+  padding: 0;
+}
+
+.dialog-overlay[open]:has(> .notification-inbox) {
+  place-items: stretch start;
+}
+
+.notification-inbox,
+.ranch-invitation-dialog {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  max-height: 100%;
+  margin: 0;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgb(19 40 31 / 16%);
+}
+
+.notification-inbox {
+  width: min(400px, 100vw - 48px);
+  height: 100%;
+  padding: 20px 24px 24px;
+  border-radius: 0 20px 20px 0;
+}
+
+:is(.notification-inbox, .ranch-invitation-dialog) .dialog-heading {
+  gap: 10px;
+  margin: 0;
+}
+
+:is(.notification-inbox, .ranch-invitation-dialog) .dialog-heading h2 {
+  font-size: 26px;
+  line-height: 34px;
+}
+
+:is(.notification-inbox, .ranch-invitation-dialog) .dialog-close {
+  margin: 0;
+}
+
+.notification-inbox .dialog-heading {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.notification-invitations,
+.notification-list {
+  display: grid;
+  gap: 11px;
+}
+
+.notification-invitations h3 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.notification-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.notification-item:hover {
+  background: var(--meadow);
+}
+
+.notification-item-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.notification-item-copy strong {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.notification-item-copy > span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.notification-item-action {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.notification-status,
+.notification-empty {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--meadow);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.notification-empty {
+  padding-block: 20px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.ranch-invitation-dialog {
+  width: 544px;
+  padding: 20px 28px 24px;
+  border-radius: 22px;
+}
+
+.invitation-ranch,
+.invitation-metadata {
+  display: grid;
+  margin: 0;
+}
+
+.invitation-ranch {
+  gap: 13px;
+  padding: 16px 16px 17px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--canvas);
+}
+
+.ranch-invitation-dialog dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.ranch-invitation-dialog dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.ranch-invitation-dialog .invitation-ranch-name {
+  margin-top: 3px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.invitation-metadata {
+  grid-template-columns: minmax(0, 1fr) minmax(max-content, 172px);
+  gap: 18px;
+}
+
+.invitation-metadata dd {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.invitation-metadata .invitation-role {
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 13px;
+  background: var(--meadow);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 19px;
+}
+
+.ranch-invitation-dialog .dialog-actions {
+  gap: 9px;
+  margin: 0;
+}
+
+.ranch-invitation-dialog .dialog-actions .action {
+  flex: 0 0 auto;
+}
+
+.ranch-invitation-dialog .dialog-actions .primary {
+  min-width: 120px;
+}
+
+@media (max-width: 600px) {
+  .notification-inbox {
+    padding: 18px 18px 24px;
+  }
+
+  .ranch-invitation-dialog {
+    width: 354px;
+    padding-inline: 22px;
+  }
+
+  :is(.notification-inbox, .ranch-invitation-dialog) .dialog-heading h2 {
+    font-size: 23px;
+  }
+
+  .invitation-metadata {
+    grid-template-columns: minmax(0, 1fr) minmax(max-content, 96px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-overlay[open] > .notification-inbox {
+    animation: notification-in 220ms var(--ease-out);
+  }
+}
+
+@keyframes notification-in {
+  from {
+    transform: translateX(-100%);
+  }
+}

@@ -1,0 +1,31 @@
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+}
+
+.profile-button:hover,
+.profile-button:has(+ .account-menu:popover-open) {
+  background: var(--primary-hover);
+}
+
+.account-menu {
+  position: fixed;
+  inset: calc(var(--header-height) - 4px) var(--page-inset) auto auto;
+  margin: 0;
+  width: 208px;
+}
+
+.account-menu hr {
+  margin: 4px;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+

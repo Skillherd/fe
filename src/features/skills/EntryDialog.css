@@ -1,0 +1,64 @@
+.entry-dialog {
+  width: 488px;
+}
+
+.directory-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.directory-picker .action {
+  min-height: 46px;
+  min-width: max-content;
+}
+
+.directory-preview {
+  height: 132px;
+  padding-block: 12px;
+  overflow: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.directory-preview p {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.directory-preview svg {
+  flex-shrink: 0;
+}
+
+.directory-preview p + p {
+  margin-top: 8px;
+}
+
+.delete-details {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.delete-details p + p,
+.entry-error {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.entry-error {
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .directory-picker {
+    display: grid;
+  }
+
+  .directory-picker .action {
+    min-height: 42px;
+  }
+}

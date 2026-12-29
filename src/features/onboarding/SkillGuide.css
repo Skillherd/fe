@@ -1,0 +1,140 @@
+.skill-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 8vw, 128px);
+  align-items: center;
+  width: min(100%, 1080px);
+}
+
+.skill-guide h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+}
+
+.skill-guide h3 {
+  font-size: 18px;
+}
+
+.skill-guide p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.skill-guide-steps {
+  display: grid;
+  gap: 28px;
+  padding: 0 0 0 28px;
+  margin: 40px 0 0;
+  list-style-type: decimal-leading-zero;
+}
+
+.skill-guide-steps li {
+  padding-left: 8px;
+}
+
+.skill-guide-steps li::marker {
+  font: 800 16px 'Nunito Variable', sans-serif;
+  color: var(--primary);
+}
+
+.skill-guide-example {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+}
+
+.skill-guide-example figcaption,
+.skill-guide-review h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.skill-guide-example figcaption {
+  padding: 16px 24px;
+  background: var(--meadow);
+  color: var(--primary);
+}
+
+.skill-guide-example img {
+  width: 18px;
+  height: 18px;
+}
+
+.skill-guide-rule,
+.skill-guide-review {
+  padding: 32px 24px;
+}
+
+.skill-guide-review {
+  border-top: 1px solid var(--border);
+}
+
+.skill-guide-review code {
+  display: grid;
+  margin-top: 16px;
+  font-size: 14px;
+  font-family: Consolas, monospace;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.skill-guide-review del,
+.skill-guide-review ins {
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.skill-guide-review del {
+  color: #883b36;
+  background: #fdf0ef;
+}
+
+.skill-guide-review ins {
+  color: var(--primary);
+  background: #e4f3e7;
+}
+
+@media (max-width: 860px) {
+  .skill-guide {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+  }
+
+  .skill-guide-steps {
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .skill-guide h3 {
+    font-size: 16px;
+  }
+
+  .skill-guide p {
+    font-size: 15px;
+  }
+
+  .skill-guide-example figcaption,
+  .skill-guide-rule,
+  .skill-guide-review {
+    padding: 20px;
+  }
+
+  .skill-guide-review code {
+    font-size: 12px;
+  }
+
+  .skill-guide-review del,
+  .skill-guide-review ins {
+    padding: 8px;
+  }
+}

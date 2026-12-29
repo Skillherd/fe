@@ -1,0 +1,338 @@
+.dashboard {
+  --header-action-gap: 12px;
+
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+.dashboard > .ranch-landscape {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.25;
+}
+
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--header-action-gap);
+  height: var(--header-height);
+  padding-inline: var(--page-inset);
+}
+
+.dashboard-header .brand {
+  margin-right: auto;
+}
+
+.dashboard:has(.ranch-list, .ranch-detail) .dashboard-header {
+  background: rgb(248 249 247 / 42%);
+  backdrop-filter: blur(16px);
+}
+
+.dashboard-content {
+  width: min(960px, 100% - 2 * var(--page-inset));
+  margin-inline: auto;
+  padding-bottom: 64px;
+}
+
+.ranch-empty {
+  padding-top: max(32px, 21svh - var(--header-height));
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ranch-empty h1,
+.dashboard-heading h1 {
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+}
+
+.ranch-empty h1 {
+  font-size: clamp(32px, 4vw, 56px);
+}
+
+.ranch-empty p {
+  margin: 20px auto 32px;
+  color: #344f42;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
+}
+
+.ranch-list {
+  padding-top: clamp(48px, 9svh, 112px);
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.dashboard-heading h1 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+
+.dashboard-heading span {
+  margin-right: auto;
+  color: #344f42;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ranch-grid {
+  background: rgb(255 255 252 / 95%);
+  padding-inline: 32px;
+  border-radius: 20px;
+  box-shadow: var(--menu-shadow);
+}
+
+.ranch-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-block: 28px;
+}
+
+.ranch-card + .ranch-card {
+  border-top: 1px solid var(--border);
+}
+
+.ranch-summary h2 {
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+.ranch-summary a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ranch-summary a::after {
+  content: '';
+  position: absolute;
+  inset: 0 -16px;
+  border-radius: 14px;
+}
+
+.ranch-card:hover h2 {
+  color: var(--primary);
+}
+
+.ranch-links,
+.ranch-actions {
+  display: flex;
+  align-items: center;
+}
+
+.ranch-links {
+  gap: 24px;
+}
+
+.ranch-actions {
+  gap: 8px;
+}
+
+.ranch-actions button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--meadow);
+  color: var(--primary);
+}
+
+.ranch-actions button:last-child {
+  color: var(--danger);
+  background: var(--canvas);
+}
+
+.ranch-actions button:hover {
+  background: var(--moss);
+}
+
+.ranch-actions button:last-child:hover {
+  background: #fae9e7;
+}
+
+.ranch-action-dialog {
+  width: 488px;
+}
+
+.ranch-action-dialog .dialog-heading h2 {
+  font-size: clamp(21px, 4vw, 28px);
+}
+
+@media (hover: hover) and (min-width: 761px) {
+  .ranch-actions {
+    position: absolute;
+    right: 0;
+  }
+
+  .ranch-card:not(:hover, :focus-within) .ranch-actions {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(8px);
+  }
+
+  .ranch-card:is(:hover, :focus-within) .ranch-repo {
+    transform: translateX(-112px);
+  }
+
+  .ranch-links {
+    padding-left: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ranch-repo,
+  .ranch-actions {
+    transition: transform 220ms var(--ease-out), opacity 160ms ease-out;
+  }
+}
+
+.ranch-repo,
+.ranch-summary p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.ranch-summary p {
+  margin-top: 6px;
+  white-space: pre-line;
+}
+
+.ranch-repo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard > .ranch-landscape {
+    animation: dashboard-landscape-fade 600ms ease-out;
+  }
+
+  .ranch-empty,
+  .ranch-list {
+    animation: dashboard-in 400ms var(--ease-out);
+  }
+
+  .ranch-card {
+    animation: dashboard-in 240ms var(--ease-out);
+  }
+}
+
+@keyframes dashboard-landscape-fade {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes dashboard-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    --header-action-gap: 10px;
+  }
+
+  .ranch-empty {
+    padding-top: max(32px, 18svh - var(--header-height));
+  }
+
+  .ranch-empty h1 {
+    font-size: clamp(26px, 7.6vw, 34px);
+  }
+
+  .ranch-empty p {
+    max-width: 18em;
+    margin-block: 16px 24px;
+    font-size: 15px;
+  }
+
+  .ranch-list {
+    padding-top: 40px;
+  }
+
+  .dashboard-heading {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-heading span {
+    font-size: 13px;
+  }
+
+  .dashboard-heading .action {
+    padding-inline: 12px;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .ranch-grid {
+    padding-inline: 20px;
+    border-radius: 16px;
+  }
+
+  .ranch-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-block: 20px;
+  }
+
+  .ranch-summary h2 {
+    font-size: 18px;
+  }
+
+  .ranch-links {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .ranch-links .ranch-repo {
+    flex-shrink: 1;
+  }
+
+  .ranch-summary p,
+  .ranch-repo {
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 540px) {
+  .ranch-empty {
+    padding-top: 12px;
+  }
+
+  .ranch-empty h1 {
+    font-size: 28px;
+  }
+
+  .ranch-empty p {
+    margin-block: 8px 16px;
+    font-size: 14px;
+  }
+}

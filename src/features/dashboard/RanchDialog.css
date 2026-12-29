@@ -1,0 +1,29 @@
+.ranch-dialog {
+  width: 520px;
+}
+
+.repository-select {
+  position: relative;
+}
+
+.repository-select select {
+  appearance: none;
+  padding-inline: 42px 40px;
+  background: white url('../../assets/github.svg') 14px center no-repeat;
+  text-overflow: ellipsis;
+}
+
+.repository-select svg {
+  position: absolute;
+  top: calc(50% - 8px);
+  right: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.ranch-repository small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
